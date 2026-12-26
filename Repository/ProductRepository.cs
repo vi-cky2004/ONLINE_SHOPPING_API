@@ -82,12 +82,20 @@ namespace ONLINE_SHOPPING_API.Repositories
             param.Add("@prdQuantity", product.PrdQuantity);
             param.Add("@prdImage", product.PrdImage);
 
-            var rows = await connection.ExecuteAsync(
-                "sp_Product",
-                param,
-                commandType: CommandType.StoredProcedure);
+            try
+            {
+                await connection.ExecuteAsync(
+                    "sp_Product",
+                    param,
+                    commandType: CommandType.StoredProcedure
+                );
 
-            return rows > 0;
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         public async Task<bool> DeleteProduct(int prdId)
@@ -99,12 +107,20 @@ namespace ONLINE_SHOPPING_API.Repositories
             param.Add("@action", "DELETE");
             param.Add("@prdId", prdId);
 
-            var rows = await connection.ExecuteAsync(
-                "sp_Product",
-                param,
-                commandType: CommandType.StoredProcedure);
+            try
+            {
+                await connection.ExecuteAsync(
+                    "sp_Product",
+                    param,
+                    commandType: CommandType.StoredProcedure
+                );
 
-            return rows > 0;
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 }

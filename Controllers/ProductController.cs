@@ -40,7 +40,7 @@ namespace ONLINE_SHOPPING_API.Controllers
 
             [Authorize(Roles = "Admin")]
             [HttpPost]
-            public async Task<IActionResult> AddProduct(Product product)
+            public async Task<IActionResult> AddProduct([FromForm] Product product)
             {
                 if (!ModelState.IsValid)
                     return BadRequest(ModelState);
@@ -56,7 +56,7 @@ namespace ONLINE_SHOPPING_API.Controllers
 
             [Authorize(Roles = "Admin")]
             [HttpPut("{prdId}")]
-            public async Task<IActionResult> UpdateProduct(int prdId, Product product)
+            public async Task<IActionResult> UpdateProduct(int prdId,[FromForm] Product product)
             {
                 if (!ModelState.IsValid)
                 return BadRequest(ModelState);
@@ -67,8 +67,11 @@ namespace ONLINE_SHOPPING_API.Controllers
                 if (!result)
                 return NotFound("Product not found");
 
-                return Ok("Product updated successfully");
-            }
+            return Ok(new
+            {
+                message = "Product updated successfully."
+            });
+        }
 
             [Authorize(Roles = "Admin")]
             [HttpDelete("{prdId}")]
@@ -79,8 +82,11 @@ namespace ONLINE_SHOPPING_API.Controllers
                 if (!result)
                     return NotFound("Product not found");
 
-                return Ok("Product deleted successfully");
-            }
+            return Ok(new
+            {
+                message = "Product deleted successfully."
+            });
+        }
         }
     }
 

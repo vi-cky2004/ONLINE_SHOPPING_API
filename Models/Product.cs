@@ -29,7 +29,7 @@ namespace ONLINE_SHOPPING_API.Models
 
         [StringLength(500,
             ErrorMessage = "Image path cannot exceed 500 characters")]
-        public string PrdImage { get; set; }
+        public string? PrdImage { get; set; }
 
         [NotMapped]
         public IFormFile? ImageFile { get; set; }
